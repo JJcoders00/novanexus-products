@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Nexus | Premium Product Catalog</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #0a0a0f;
+            --primary: #00f3ff; /* Electric Cyan */
+            --secondary: #bc13fe; /* Neon Purple */
+            --text-main: #ffffff;
+            --text-muted: #8892b0;
+            --border: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* --- Nav & Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-container img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .contact-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: var(--glow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, var(--bg-dark) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 95%, rgba(0, 243, 255, 0.05) 95%),
+                linear-gradient(transparent 95%, rgba(0, 243, 255, 0.05) 95%);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.7;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .mouse {
+            width: 20px;
+            height: 35px;
+            border: 2px solid var(--text-muted);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll 1.5s infinite;
+        }
+
+        @keyframes scroll {
+            0% { top: 6px; opacity: 1; }
+            100% { top: 20px; opacity: 0; }
+        }
+
+        /* --- Category Nav --- */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 90px;
+            z-index: 900;
+            background: linear-gradient(to bottom, var(--bg-dark), rgba(5,5,5,0.95));
+        }
+
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* --- Search & Filter --- */
+        .controls-section {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 15px 20px;
+            padding-right: 45px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .filter-select {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0 20px;
+            height: 50px;
+            border-radius: 25px;
+            outline: none;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        /* --- Product Grid --- */
+        .catalog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            min-height: 500px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            opacity: 0; /* JS handles fade in */
+            transform: translateY(30px);
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,243,255,0) 0%, rgba(0,243,255,0.05) 100%);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .p-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .p-image {
+            width: 100%;
+            height: 200px;
+            background: #111;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .p-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .p-image img {
+            transform: scale(1.05);
+        }
+
+        .p-brand {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .p-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .p-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .best-rate {
+            font-size: 0.8rem;
+            color: #00ff88;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .enquire-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .enquire-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: #08080c;
+            position: relative;
+        }
+
+        .about-box {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+            padding: 60px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.02);
+            position: relative;
+        }
+
+        .about-box::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .about-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #020203;
+            border-top: 1px solid var(--border);
+            padding: 60px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .copyright span {
+            color: var(--primary);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            header { padding: 15px 20px; }
+            .category-nav { gap: 10px; overflow-x: auto; justify-content: flex-start; padding-bottom: 10px; }
+            .cat-btn { white-space: nowrap; font-size: 0.9rem; padding: 10px 20px; }
+            .controls-section { flex-direction: column; }
+            .search-box { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <!-- Placeholder for Logo -->
+            <img src="logo.jpg" alt="Nova Nexus Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <h2 style="display:none; color:#fff; font-family:'Rajdhani';">NOVA NEXUS</h2>
+        </div>
+        <a href="tel:+918129412434" class="contact-btn">Call Now</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">Nova Nexus<br>Product Catalog</h1>
+        <p class="hero-subtitle">Explore premium electrical materials, switches, lighting, and fans at the best rates in Thodupuzha.</p>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Navigation & Filters -->
+    <nav class="category-nav" id="catNav">
+        <button class="cat-btn active" data-filter="all">All Products</button>
+        <button class="cat-btn" data-filter="switches">Switches</button>
+        <button class="cat-btn" data-filter="cables">Cables</button>
+        <button class="cat-btn" data-filter="lights">Lights</button>
+        <button class="cat-btn" data-filter="fans">Fans</button>
+    </nav>
+
+    <div class="controls-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search brands, products...">
+            <i class="fas fa-search"></i>
+        </div>
+        <select class="filter-select" id="brandFilter">
+            <option value="all">All Brands</option>
+            <option value="legrand">Legrand</option>
+            <option value="vguard">V Guard</option>
+            <option value="schneider">Schneider</option>
+            <option value="finolex">Finolex</option>
+            <option value="havells">Havells</option>
+            <option value="luker">Luker</option>
+            <option value="goldmedal">Goldmedal</option>
+            <option value="crompton">Crompton</option>
+        </select>
+        <select class="filter-select" id="sortFilter">
+            <option value="default">Sort By</option>
+            <option value="name">Name (A-Z)</option>
+        </select>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="catalog-container" id="productGrid">
+        <!-- Products injected via JS -->
+    </section>
+
+    <!-- About -->
+    <section class="about-section">
+        <div class="about-box">
+            <h2 class="about-title">About Nova Nexus</h2>
+            <p class="about-text">Nova Nexus provides all electrical materials with premium brands and the best prices in Thodupuzha. Specializing in modern switches, architectural lighting, energy-efficient fans, and industrial grade cables.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Nova Nexus</h3>
+                <p>Ground Floor, Shakeena Complex</p>
+                <p>Near Head Post Office</p>
+                <p>Thodupuzha, Idukki - 685584</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone-alt"></i> +91 81294 12434</p>
+                <p><i class="fas fa-envelope"></i> novanexusthodupuzha@gmail.com</p>
+                <a href="https://wa.me/918129412434" class="wa-btn"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            </div>
+            <div class="footer-col">
+                <h3>Store Hours</h3>
+                <p>Mon - Sat: 9:00 AM - 8:00 PM</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Nova Nexus. All Rights Reserved.</p>
+            <p style="margin-top:5px; font-size:0.75rem;">Digital Partner: <span>JJ Coders</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Product Data ---
+        const products = [
+            { id: 1, name: "Modular Touch Switch", category: "switches", brand: "legrand", image: "switch1.jpg", desc: "Premium touch sensitive modular switches." },
+            { id: 2, name: "Arteor Switch Plate", category: "switches", brand: "legrand", image: "switch2.jpg", desc: "Modern aesthetic plates for luxury homes." },
+            { id: 3, name: "LIVIA Switch Gear", category: "switches", brand: "schneider", image: "switch3.jpg", desc: "Durable and stylish switching solutions." },
+            { id: 4, name: "Fybros Smart Switch", category: "switches", brand: "fybros", image: "switch4.jpg", desc: "IoT enabled smart home switches." },
+            
+            { id: 5, name: "House Wire FR", category: "cables", brand: "vguard", image: "cable1.jpg", desc: "Flame retardant home wiring cables." },
+            { id: 6, name: "Finolex Gold Cable", category: "cables", brand: "finolex", image: "cable2.jpg", desc: "High conductivity copper cables." },
+            
+            { id: 7, name: "Luker LED Panel", category: "lights", brand: "luker", image: "light1.jpg", desc: "Slim LED panels for ceiling." },
+            { id: 8, name: "Havells Downlight", category: "lights", brand: "havells", image: "light2.jpg", desc: "Energy saving architectural downlights." },
+            { id: 9, name: "Goldmedal Strip Light", category: "lights", brand: "goldmedal", image: "light3.jpg", desc: "Ambient cove lighting strips." },
+            
+            { id: 10, name: "Crompton Silent Pro", category: "fans", brand: "crompton", image: "fan1.jpg", desc: "Silent operation aerodynamic fans." },
+            { id: 11, name: "V Guard Romanza", category: "fans", brand: "vguard", image: "fan2.jpg", desc: "Decorative fans with dust repellent." },
+            { id: 12, name: "Kulirma Pedestal", category: "fans", brand: "kulirma", image: "fan3.jpg", desc: "High speed industrial pedestal fan." }
+        ];
+
+        const grid = document.getElementById('productGrid');
+        const searchInput = document.getElementById('searchInput');
+        const brandFilter = document.getElementById('brandFilter');
+        const categoryBtns = document.querySelectorAll('.cat-btn');
+
+        let currentCategory = 'all';
+
+        // --- Render Function ---
+        function renderProducts(filterText = '', filterBrand = 'all') {
+            grid.innerHTML = '';
+            
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchText = p.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                                  p.brand.toLowerCase().includes(filterText.toLowerCase());
+                const matchBrand = filterBrand === 'all' || p.brand === filterBrand;
+                return matchCat && matchText && matchBrand;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:40px; color:#555;">No products found matching your criteria.</div>';
+                return;
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="p-badge">${product.category}</div>
+                    <div class="p-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-bolt\'></i>';">
+                    </div>
+                    <div class="p-brand">${product.brand}</div>
+                    <h3 class="p-title">${product.name}</h3>
+                    <p class="p-desc">${product.desc}</p>
+                    <div class="p-footer">
+                        <span class="best-rate"><i class="fas fa-tag"></i> Best Rate</span>
+                        <button class="enquire-btn" onclick="enquire('${product.name}')">Enquire Now</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Re-run GSAP animation for new items
+            gsap.fromTo(".product-card", 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power2.out" }
+            );
+        }
+
+        // --- Event Listeners ---
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                renderProducts(searchInput.value, brandFilter.value);
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            renderProducts(e.target.value, brandFilter.value);
+        });
+
+        brandFilter.addEventListener('change', (e) => {
+            renderProducts(searchInput.value, e.target.value);
+        });
+
+        // --- WhatsApp Logic ---
+        window.enquire = (productName) => {
+            const msg = `Hi Nova Nexus, I am interested in *${productName}*. Please let me know the price and availability.`;
+            const url = `https://wa.me/918129412434?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        };
+
+        // --- Animations (GSAP) ---
+        window.onload = () => {
+            renderProducts();
+
+            // Hero Animation
+            const tl = gsap.timeline();
+            tl.to(".hero-title", { opacity: 1, y: 0, duration: 1, ease: "power4.out" })
+              .to(".hero-subtitle", { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, "-=0.5")
+              .from(".logo-container", { y: -50, opacity: 0, duration: 0.8 }, "-=1");
+
+            // Scroll Triggers
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from(".about-box", {
+                scrollTrigger: {
+                    trigger: ".about-section",
+                    start: "top 80%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        };
+    </script>
+</body>
+</html>
