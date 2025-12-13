@@ -393,13 +393,11 @@
         }
 
         .best-rate {
-            font-size: 0.8rem;
-            color: #00ff88;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
+    font-size: 1rem;
+    color: #00ff88;
+    font-weight: 700;
+}
+
 
         .enquire-btn {
             background: #fff;
@@ -568,6 +566,10 @@
         <button class="cat-btn" data-filter="cables">Cables</button>
         <button class="cat-btn" data-filter="lights">Lights</button>
         <button class="cat-btn" data-filter="fans">Fans</button>
+        <button class="cat-btn" data-filter="inverters">Inverters</button>
+        <button class="cat-btn" data-filter="fancylights">Fancy Lights</button>
+
+
     </nav>
 
     <div class="controls-section">
@@ -610,7 +612,7 @@
         <div class="footer-content">
             <div class="footer-col">
                 <h3>Nova Nexus</h3>
-                <p>Ground Floor, Shakeena Complex</p>
+                <p>1st Floor, Shakeena Complex</p>
                 <p>Near Head Post Office</p>
                 <p>Thodupuzha, Idukki - 685584</p>
             </div>
@@ -628,29 +630,66 @@
         </div>
         <div class="copyright">
             <p>&copy; 2024 Nova Nexus. All Rights Reserved.</p>
-            <p style="margin-top:5px; font-size:0.75rem;">Digital Partner: <span>JJ Coders</span></p>
+            <p style="margin-top:5px; font-size:0.75rem;">By Digital Partner <a href="https://jjcoders00.github.io/JJ-coders"><span>JJ Coders</span></p></a>
         </div>
     </footer>
 
     <script>
         // --- Product Data ---
         const products = [
-            { id: 1, name: "Modular Touch Switch", category: "switches", brand: "legrand", image: "switch1.jpg", desc: "Premium touch sensitive modular switches." },
-            { id: 2, name: "Arteor Switch Plate", category: "switches", brand: "legrand", image: "switch2.jpg", desc: "Modern aesthetic plates for luxury homes." },
-            { id: 3, name: "LIVIA Switch Gear", category: "switches", brand: "schneider", image: "switch3.jpg", desc: "Durable and stylish switching solutions." },
-            { id: 4, name: "Fybros Smart Switch", category: "switches", brand: "fybros", image: "switch4.jpg", desc: "IoT enabled smart home switches." },
-            
-            { id: 5, name: "House Wire FR", category: "cables", brand: "vguard", image: "cable1.jpg", desc: "Flame retardant home wiring cables." },
-            { id: 6, name: "Finolex Gold Cable", category: "cables", brand: "finolex", image: "cable2.jpg", desc: "High conductivity copper cables." },
-            
-            { id: 7, name: "Luker LED Panel", category: "lights", brand: "luker", image: "light1.jpg", desc: "Slim LED panels for ceiling." },
-            { id: 8, name: "Havells Downlight", category: "lights", brand: "havells", image: "light2.jpg", desc: "Energy saving architectural downlights." },
-            { id: 9, name: "Goldmedal Strip Light", category: "lights", brand: "goldmedal", image: "light3.jpg", desc: "Ambient cove lighting strips." },
-            
-            { id: 10, name: "Crompton Silent Pro", category: "fans", brand: "crompton", image: "fan1.jpg", desc: "Silent operation aerodynamic fans." },
-            { id: 11, name: "V Guard Romanza", category: "fans", brand: "vguard", image: "fan2.jpg", desc: "Decorative fans with dust repellent." },
-            { id: 12, name: "Kulirma Pedestal", category: "fans", brand: "kulirma", image: "fan3.jpg", desc: "High speed industrial pedestal fan." }
-        ];
+    // --- SWITCHES ---
+    { id: 1, name: "Allzy Switch", category: "switches", brand: "legrand", image: "1.jpeg", desc: "Legrand Allzy modular switch." },
+    { id: 2, name: "Mylinc Switch", category: "switches", brand: "legrand", image: "2.jpeg", desc: "Legrand Mylinc modular switch." },
+    { id: 3, name: "Lyncus Switch", category: "switches", brand: "legrand", image: "3.jpeg", desc: "Legrand Lyncus modular switch." },
+    
+    { id: 4, name: "V Guard Switch", category: "switches", brand: "vguard", image: "4.jpeg", desc: "V Guard premium switch." },
+    
+    { id: 5, name: "Livia Switch", category: "switces", brand: "schneider", image: "5.jpeg", desc: "Schneider Livia switch." },
+    { id: 6, name: "Zencelo Switch", category: "switches", brand: "schneider", image: "6.jpeg", desc: "Schneider Zencelo switch." },
+    { id: 7, name: "Unicapure Switch", category: "switches", brand: "schneider", image: "7.jpeg", desc: "Schneider Unicapure switch." },
+    { id: 8, name: "AvatarOn Switch", category: "switches", brand: "schneider", image: "8.jpeg", desc: "Schneider AvatarOn switch." },
+    
+    { id: 9, name: "Fybros Switch", category: "switches", brand: "fybros", image: "9.jpeg", desc: "Fybros premium switch." },
+
+    // --- CABLES ---
+    { id: 10, name: "Finolex Cable", category: "cables", brand: "finolex", image: "10.jpg", desc: "Finolex high quality cable." },
+    { id: 11, name: "V Guard Cable", category: "cables", brand: "vguard", image: "11.jpg", desc: "V Guard high quality cable." },
+
+    // --- LIGHTS ---
+    { id: 12, name: "Luker Light", category: "lights", brand: "luker", image: "12.webp", desc: "Luker energy-efficient lighting." },
+    { id: 13, name: "Orient Light", category: "lights", brand: "orient", image: "13.jpeg", desc: "Orient premium lighting." },
+    { id: 14, name: "Havells Light", category: "lights", brand: "havells", image: "14.jpeg", desc: "Havells architectural lighting." },
+    { id: 15, name: "Fybros Light", category: "lights", brand: "fybros", image: "15.jpeg", desc: "Fybros modern lighting." },
+    { id: 16, name: "Goldmedal Light", category: "lights", brand: "goldmedal", image: "16.jpeg", desc: "Goldmedal premium lighting." },
+
+
+    // --- FANS ---
+    { id: 17, name: "Luker Fan", category: "fans", brand: "luker", image: "17.jpg", desc: "Luker silent fan." },
+    { id: 18, name: "V Guard Fan", category: "fans", brand: "vguard", image: "18.jpg", desc: "V Guard energy-efficient fan." },
+    { id: 19, name: "Crompton Fan", category: "fans", brand: "crompton", image: "19.jpeg", desc: "Crompton aerodynamic fan." },
+    { id: 20, name: "Kulirma Fan", category: "fans", brand: "kulirma", image: "20.jpeg", desc: "Kulirma industrial fan." },
+    { id: 21, name: "Orient Fan", category: "fans", brand: "orient", image: "21.jpeg", desc: "Orient decorative fan." },
+
+    // --- INVERTERS ---
+    { id: 22, name: "Amaron Inverter", category: "inverters", brand: "amaron", image: "22.jpeg", desc: "Amaron premium inverter." },
+    { id: 23, name: "Microtek Inverter", category: "inverters", brand: "microtek", image: "23.jpeg", desc: "Microtek high efficiency inverter." },
+    { id: 24, name: "Livguard Inverter", category: "inverters", brand: "livguard", image: "24.jpeg", desc: "Livguard durable inverter." },
+
+    // --- FANCY LIGHTS ---
+
+    // --- FANCY LIGHTS ---
+    { id: 25, name: "Crystal Fancy Light", category: "fancylights", brand: "", image: "25.jpg", price: 6600, desc: "Premium crystal decorative fancy light." },
+    { id: 26, name: "Modern Pendant Light", category: "fancylights", brand: "", image: "26.jpg", price: 25800, desc: "Modern hanging pendant fancy light." },
+    { id: 27, name: "Designer Wall Light", category: "fancylights", brand: "", image: "27.jpg", price: 7500, desc: "Stylish designer wall fancy light." },
+    { id: 28, name: "LED Fancy Chandelier", category: "fancylights", brand: "", image: "28.jpg", price: 8700, desc: "Luxury LED chandelier fancy light." },
+    { id: 29, name: "Vintage Hanging Light", category: "fancylights", brand: "", image: "29.jpg", price: 800, desc: "Vintage-style decorative hanging light." },
+    { id: 30, name: "Glass Dome Fancy Light", category: "fancylights", brand: "", image: "30.jpg", price: 920, desc: "Glass dome premium fancy light." },
+    { id: 31, name: "Spiral Designer Light", category: "fancylights", brand: "", image: "31.jpg", price: 2320, desc: "Spiral modern designer fancy light." },
+    { id: 32, name: "Luxury Ceiling Fancy Light", category: "fancylights", brand: "", image: "32.jpg", price: 66000, desc: "Luxury ceiling-mounted fancy light." }
+
+    
+];
+
 
         const grid = document.getElementById('productGrid');
         const searchInput = document.getElementById('searchInput');
@@ -680,18 +719,21 @@
                 const card = document.createElement('div');
                 card.className = 'product-card';
                 card.innerHTML = `
-                    <div class="p-badge">${product.category}</div>
-                    <div class="p-image">
-                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-bolt\'></i>';">
-                    </div>
-                    <div class="p-brand">${product.brand}</div>
-                    <h3 class="p-title">${product.name}</h3>
-                    <p class="p-desc">${product.desc}</p>
-                    <div class="p-footer">
-                        <span class="best-rate"><i class="fas fa-tag"></i> Best Rate</span>
-                        <button class="enquire-btn" onclick="enquire('${product.name}')">Enquire Now</button>
-                    </div>
-                `;
+            <div class="p-badge">${product.category}</div>
+            <div class="p-image">
+             <img src="${product.image}" alt="${product.name}"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\\'fas fa-bolt\\'></i>';">
+            </div>
+                <div class="p-brand">${product.brand}</div>
+            <h3 class="p-title">${product.name}</h3>
+            <p class="p-desc">${product.desc}</p>
+            <div class="p-footer">
+             <span class="best-rate">₹ ${product.price}</span>
+
+                <button class="enquire-btn" onclick="enquire('${product.name}')">Enquire Now</button>
+            </div>
+`;
+
                 grid.appendChild(card);
             });
 
